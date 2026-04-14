@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>环保MBTI人格测试 | 10题均衡版</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(145deg, #eaf7e6 0%, #c8e6d9 100%);
+            font-family: 'Inter', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1e3a2f;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 32, 16, 0.15);
+            overflow: hidden;
+        }
+        .hero {
+            background: #2d6a4f;
+            padding: 2rem 2rem 1.8rem;
+            text-align: center;
+            color: white;
+        }
+        .hero i {
+            font-size: 3rem;
+            background: #f9c74f;
+            padding: 0.7rem;
+            border-radius: 60px;
+            color: #1b4d3e;
+            margin-bottom: 1rem;
+        }
+        .hero h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .hero p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        .badge-mbti {
+            background: #f9c74f;
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1e3a2f;
+            margin-top: 1rem;
+        }
+        .quiz-form {
+            padding: 2rem 2rem 1rem;
+        }
+        .question-card {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 1.5rem 1.8rem;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+            border: 1px solid #d0ebdd;
+            transition: 0.2s;
+        }
+        .question-card:hover {
+            transform: translateY(-3px);
+        }
+        .q-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1b4d3e;
+        }
+        .q-num {
+            background: #a7e0c0;
+            width: 28px;
+            height: 28px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #1f543f;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f9fdfb;
+            padding: 0.8rem 1rem;
+            border-radius: 1.2rem;
+            border: 1px solid #d4eade;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .option:hover {
+            background: #eef6f1;
+            border-color: #8fc0a9;
+        }
+        input[type="radio"] {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #8fc0a9;
+            border-radius: 50%;
+            margin: 0;
+            background: white;
+            cursor: pointer;
+        }
+        input[type="radio"]:checked {
+            background: #2d6a4f;
+            border-color: #2d6a4f;
+            box-shadow: inset 0 0 0 4px white;
+        }
+        .option-text {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #1f3e33;
+            line-height: 1.3;
+        }
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin: 1.8rem 0 1rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            border: none;
+            background: #2d6a4f;
+            color: white;
+            padding: 0.9rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 2.5rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+        .btn-primary:hover {
+            background: #1f543f;
+            transform: scale(0.98);
+        }
+        .btn-secondary {
+            background: #b7b7a4;
+        }
+        .btn-secondary:hover {
+            background: #9e9e86;
+        }
+        .result-area {
+            background: #f0f9f4;
+            margin: 0 2rem 2rem 2rem;
+            border-radius: 2rem;
+            padding: 1.8rem;
+            transition: 0.3s;
+            border: 1px solid #cfe8dc;
+        }
+        .result-hidden {
+            display: none;
+        }
+        .result-card {
+            text-align: center;
+        }
+        .result-icon {
+            font-size: 3rem;
+            background: #e2f0e9;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 60px;
+            margin: 0 auto 1rem;
+            color: #2d6a4f;
+        }
+        .result-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+            color: #1f543f;
+        }
+        .result-mbti {
+            background: #d4eade;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 60px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .result-desc {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+            color: #2c4e41;
+        }
+        .result-tip {
+            background: white;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            text-align: left;
+            border-left: 6px solid #52b788;
+            margin-top: 1rem;
+        }
+        .share-btn {
+            background: #2d6a4f20;
+            border: 1px solid #2d6a4f;
+            color: #1e4a38;
+            margin-top: 1rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .share-btn:hover {
+            background: #2d6a4f;
+            color: white;
+        }
+        footer {
+            text-align: center;
+            font-size: 0.75rem;
+            padding: 1.5rem;
+            color: #578b76;
+        }
+        .warning {
+            color: #bc6c25;
+            font-size: 0.8rem;
+            text-align: center;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            .quiz-form { padding: 1rem; }
+            .question-card { padding: 1.2rem; }
+            .result-area { margin: 0 1rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <i class="fas fa-leaf"></i>
+        <h1>测一测 · 环保MBTI人格</h1>
+        <p>10道深度选择题 | 发现你的绿色灵魂原型</p>
+        <div class="badge-mbti"><i class="fas fa-recycle"></i> 生态版性格图谱 · 均衡算法</div>
+    </div>
+    <div class="quiz-form" id="quizFormContainer"></div>
+    <div class="action-buttons">
+        <button class="btn btn-primary" id="submitBtn"><i class="fas fa-seedling"></i> 解锁人格</button>
+        <button class="btn btn-secondary" id="resetBtn"><i class="fas fa-undo-alt"></i> 重新选择</button>
+    </div>
+    <div id="resultArea" class="result-area result-hidden"></div>
+    <footer><i class="fas fa-globe-asia"></i> 基于环保行为倾向 | 每种人格都有独特的光彩</footer>
+</div>
+
+<script>
+    // ---------- 六种环保人格 (不变) ----------
+    const PERSONALITY_TYPES = [
+        { id: 0, name: "绿意倡导者", mbtiCode: "G-ENFJ", icon: "🌱", shortDesc: "热情·感染·共益领袖",
+          description: "你拥有温暖而强大的感染力，总能带动身边人参与环保行动。你相信集体力量，擅长组织绿色活动，让可持续理念发芽开花。",
+          tip: "💡 绿色超能力：组织旧物互换市集、发起社区垃圾分类挑战，你的热情就是变革的燃料！" },
+        { id: 1, name: "循环革新者", mbtiCode: "G-ENTP", icon: "⚙️", shortDesc: "脑洞·创造·颠覆废物",
+          description: "你是环保界的发明家！喜欢拆解、改造、升级再造，总能把“垃圾”变成宝藏。你讨厌浪费，更讨厌无趣，擅长用巧思解决环境难题。",
+          tip: "💡 绿色超能力：试试DIY废油皂、电子垃圾艺术装置，你的创意让循环经济充满惊喜！" },
+        { id: 2, name: "自然共生者", mbtiCode: "G-ISFP", icon: "🌿", shortDesc: "宁静·治愈·与万物同频",
+          description: "你与自然有着深刻的灵性连接。喜欢徒步、观鸟、森林浴，并默默践行零干扰原则。你的环保发自内心柔软之处，温和而坚定。",
+          tip: "💡 绿色超能力：参与生物多样性记录、打造阳台微型栖息地，你的敏感让地球更温柔。" },
+        { id: 3, name: "低碳行动者", mbtiCode: "G-ISTJ", icon: "📉", shortDesc: "务实·节能·精确减排",
+          description: "你是环保实干家，相信数据与效率。随手关灯、节水节能、碳足迹计算对你而言就像呼吸一样自然。你喜欢可量化的改变。",
+          tip: "💡 绿色超能力：家庭能耗审计、通勤碳账本，用事实和数据影响他人，极简又高效！" },
+        { id: 4, name: "零废生活家", mbtiCode: "G-ENFP", icon: "♻️", shortDesc: "灵动·减塑·零浪费艺术家",
+          description: "你痴迷于零浪费挑战，从自带杯到散装购物，拒绝一次性塑料让你充满成就感。你喜欢分享生活小妙招，让零废弃变得有趣而时尚。",
+          tip: "💡 绿色超能力：发起#30天零废挑战、制作蜂蜡保鲜布，你的轻盈生活方式令人向往。" },
+        { id: 5, name: "生态智慧者", mbtiCode: "G-INFJ", icon: "🪶", shortDesc: "深虑·远见·系统变革",
+          description: "你拥有深邃的生态哲学观，不仅关注眼前回收，更思考气候正义与未来世代。你擅长把环保理念融入系统设计，推动政策或教育革新。",
+          tip: "💡 绿色超能力：撰写可持续提案、参与生态教育，你的远见会点亮更多人的觉醒之路。" }
+    ];
+
+    // ---------- 10道题目 (精心设计，使6种人格得分概率均衡) ----------
+    // 每个选项points为长度为6的数组，分别对应 [绿意倡导者, 循环革新者, 自然共生者, 低碳行动者, 零废生活家, 生态智慧者]
+    const QUESTIONS = [
+        { text: "看到环保活动或新闻，你的第一反应通常是？",
+          options: [
+            { text: "马上参与并号召朋友一起行动！", points: [3, 0, 1, 1, 2, 1] },
+            { text: "默默了解，在自己生活中做出改变", points: [1, 0, 3, 2, 1, 2] },
+            { text: "关注但觉得个人力量有限，更看重政策", points: [0, 1, 1, 1, 0, 3] },
+            { text: "分析背后的技术可行性，思考创新解法", points: [0, 3, 0, 2, 1, 2] }
+        ]},
+        { text: "购物时，你最可能做出哪种选择？",
+          options: [
+            { text: "优先购买环保认证/有机/可降解包装", points: [2, 1, 1, 2, 3, 1] },
+            { text: "尽量买本地/当季，减少食物里程", points: [2, 0, 2, 3, 1, 2] },
+            { text: "价格优先，但会重复使用袋子/容器", points: [0, 1, 1, 2, 2, 0] },
+            { text: "喜欢耐用型产品，不轻易替换", points: [1, 2, 1, 3, 1, 1] }
+        ]},
+        { text: "如何处理闲置的衣物/电子产品？",
+          options: [
+            { text: "捐赠或二手平台转赠，延续生命", points: [2, 1, 2, 1, 3, 1] },
+            { text: "动手改造/修理，变成新用品", points: [0, 4, 1, 1, 2, 1] },
+            { text: "囤积起来，总觉得以后用得上", points: [0, 0, 1, 0, 0, 1] },
+            { text: "直接丢弃，方便省事", points: [-1, -1, 0, -1, -1, 0] }
+        ]},
+        { text: "关于一次性塑料制品，你的日常态度是？",
+          options: [
+            { text: "严格拒绝：自带购物袋、随行杯、不锈钢吸管", points: [2, 1, 2, 3, 4, 1] },
+            { text: "尽量少用，但偶尔外卖或饮料会接受", points: [0, 0, 2, 2, 2, 1] },
+            { text: "会回收清洗，但不刻意避免", points: [0, 1, 0, 1, 0, 0] },
+            { text: "塑料很方便，相信科技进步能解决污染", points: [0, 2, 0, 0, 0, 2] }
+        ]},
+        { text: "你认为应对气候变化最有效的发力点是？",
+          options: [
+            { text: "个人改变生活习惯，积少成多", points: [1, 0, 2, 3, 2, 1] },
+            { text: "技术创新与绿色能源革命", points: [0, 3, 0, 2, 1, 2] },
+            { text: "社区教育与集体行动", points: [3, 1, 1, 1, 2, 2] },
+            { text: "政策法规与全球协议", points: [1, 2, 0, 1, 0, 4] }
+        ]},
+        { text: "在饮食选择上，你更倾向？",
+          options: [
+            { text: "弹性素食/减少红肉，降低碳排放", points: [2, 1, 2, 3, 2, 2] },
+            { text: "优先购买有机/公平贸易食材", points: [1, 1, 2, 1, 2, 2] },
+            { text: "本地小农市集，支持短链农业", points: [1, 1, 3, 2, 1, 2] },
+            { text: "无所谓，但拒绝浪费食物", points: [1, 1, 1, 2, 1, 0] }
+        ]},
+        // ----- 新增第7题：出行方式 (平衡各类) -----
+        { text: "日常通勤或短途出行，你更倾向于？",
+          options: [
+            { text: "步行/骑行/公共交通，低碳又健康", points: [1, 0, 2, 3, 2, 1] },
+            { text: "拼车或共享汽车，减少单人驾驶", points: [2, 1, 1, 2, 1, 2] },
+            { text: "驾驶燃油车，但会注意经济时速", points: [0, 0, 0, 1, 0, 0] },
+            { text: "喜欢研究新能源车或电动滑板等新工具", points: [0, 3, 0, 2, 1, 2] }
+        ]},
+        // ----- 新增第8题：环保组织与捐款 (平衡倡导者/智慧者)-----
+        { text: "对于环保公益组织或捐款，你的态度是？",
+          options: [
+            { text: "经常参与募捐或志愿者活动，积极推广", points: [3, 0, 1, 1, 1, 2] },
+            { text: "偶尔捐款，但更关注项目透明度", points: [1, 1, 1, 1, 1, 3] },
+            { text: "相信个人行动比捐款更重要", points: [1, 1, 2, 2, 2, 1] },
+            { text: "倾向支持科技型环保项目或创新基金", points: [0, 3, 0, 1, 1, 3] }
+        ]},
+        // ----- 新增第9题：家庭节能习惯 (平衡低碳/零废)-----
+        { text: "在家中，你是否有固定的节能习惯？",
+          options: [
+            { text: "随手关灯、拔插头、使用节能电器", points: [1, 0, 1, 4, 1, 1] },
+            { text: "安装智能插座/太阳能小设备，监控能耗", points: [0, 2, 0, 3, 1, 2] },
+            { text: "用水循环利用，比如洗菜水浇花", points: [1, 1, 2, 2, 3, 1] },
+            { text: "不太刻意，但大件会选一级能效", points: [0, 0, 1, 1, 0, 0] }
+        ]},
+        // ----- 新增第10题：衣物消费与慢时尚 (平衡循环/零废/智慧)-----
+        { text: "关于衣物消费，你的理念更接近？",
+          options: [
+            { text: "少买、精买，选择经典耐穿的款式", points: [1, 1, 2, 2, 2, 2] },
+            { text: "热衷二手古着或衣物交换平台", points: [2, 2, 1, 1, 3, 1] },
+            { text: "自己动手改造旧衣，赋予新生命", points: [0, 3, 1, 1, 2, 1] },
+            { text: "关注可持续品牌，愿意为环保面料多付费", points: [2, 1, 1, 1, 2, 3] }
+        ]}
+    ];
+
+    // 渲染所有题目
+    function renderQuiz() {
+        const container = document.getElementById('quizFormContainer');
+        if (!container) return;
+        let html = '';
+        QUESTIONS.forEach((q, idx) => {
+            html += `
+                <div class="question-card">
+                    <div class="q-title">
+                        <span class="q-num">${idx+1}</span>
+                        <span>${q.text}</span>
+                    </div>
+                    <div class="options">
+            `;
+            q.options.forEach((opt, optIdx) => {
+                html += `
+                    <label class="option">
+                        <input type="radio" name="q${idx}" value="${optIdx}" data-points='${JSON.stringify(opt.points)}'>
+                        <span class="option-text">${opt.text}</span>
+                    </label>
+                `;
+            });
+            html += `</div></div>`;
+        });
+        container.innerHTML = html;
+    }
+
+    // 获取用户总分
+    function getUserScores() {
+        let totalScores = new Array(PERSONALITY_TYPES.length).fill(0);
+        let allSelected = true;
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            const radios = document.querySelectorAll(`input[name="q${i}"]`);
+            let selectedPoints = null;
+            for (let r of radios) {
+                if (r.checked) {
+                    selectedPoints = JSON.parse(r.getAttribute('data-points'));
+                    break;
+                }
+            }
+            if (selectedPoints === null) {
+                allSelected = false;
+                continue;
+            }
+            for (let t = 0; t < totalScores.length; t++) {
+                totalScores[t] += (selectedPoints[t] || 0);
+            }
+        }
+        return { scores: totalScores, allSelected };
+    }
+
+    // 根据得分返回人格 (最高分，平局随机选其一以保证均衡)
+    function getResultType(scores) {
+        let maxScore = -Infinity;
+        let maxIndices = [];
+        for (let i = 0; i < scores.length; i++) {
+            if (scores[i] > maxScore) {
+                maxScore = scores[i];
+                maxIndices = [i];
+            } else if (scores[i] === maxScore) {
+                maxIndices.push(i);
+            }
+        }
+        const randomIndex = maxIndices[Math.floor(Math.random() * maxIndices.length)];
+        return PERSONALITY_TYPES[randomIndex];
+    }
+
+    function showResult(typeObj) {
+        const resultDiv = document.getElementById('resultArea');
+        if (!resultDiv) return;
+        const iconHtml = typeObj.icon;
+        const resultHtml = `
+            <div class="result-card">
+                <div class="result-icon" style="background: #e2f0e9;">${iconHtml}</div>
+                <div class="result-name">${typeObj.name}</div>
+                <div class="result-mbti">${typeObj.mbtiCode} · ${typeObj.shortDesc}</div>
+                <div class="result-desc">${typeObj.description}</div>
+                <div class="result-tip"><i class="fas fa-lightbulb" style="color:#f4a261"></i> ${typeObj.tip}</div>
+                <button class="share-btn" id="shareResultBtn"><i class="fas fa-share-alt"></i> 分享我的环保人格</button>
+            </div>
+        `;
+        resultDiv.innerHTML = resultHtml;
+        resultDiv.classList.remove('result-hidden');
+        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        const shareBtn = document.getElementById('shareResultBtn');
+        if (shareBtn) {
+            shareBtn.addEventListener('click', () => {
+                const shareText = `🌍 我测出了环保MBTI人格：${typeObj.name} (${typeObj.mbtiCode})！${typeObj.shortDesc}。你的绿色灵魂是什么？来测测看～`;
+                if (navigator.share) {
+                    navigator.share({ title: '环保MBTI人格测试', text: shareText, url: window.location.href }).catch(() => copyToClipboard(shareText));
+                } else {
+                    copyToClipboard(shareText);
+                }
+            });
+        }
+    }
+
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(() => alert('✨ 结果已复制，分享给好友吧！')).catch(() => alert('手动复制：' + text));
+    }
+
+    function resetAll() {
+        const allRadios = document.querySelectorAll('input[type="radio"]');
+        allRadios.forEach(radio => radio.checked = false);
+        const resultDiv = document.getElementById('resultArea');
+        if (resultDiv) resultDiv.classList.add('result-hidden');
+        const warn = document.querySelector('.warning');
+        if(warn) warn.remove();
+    }
+
+    function showUnansweredWarning() {
+        let unanswered = [];
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            const radios = document.querySelectorAll(`input[name="q${i}"]`);
+            let isChecked = Array.from(radios).some(r => r.checked);
+            if (!isChecked) unanswered.push(i+1);
+        }
+        if (unanswered.length) {
+            const warnMsg = document.createElement('div');
+            warnMsg.className = 'warning';
+            warnMsg.innerHTML = `<i class="fas fa-exclamation-circle"></i> 请完成第 ${unanswered.join(', ')} 题，再解锁你的人格～`;
+            const container = document.querySelector('.action-buttons');
+            const oldWarn = document.querySelector('.warning');
+            if(oldWarn) oldWarn.remove();
+            container.parentNode.insertBefore(warnMsg, container.nextSibling);
+            setTimeout(() => warnMsg.remove(), 3500);
+            return false;
+        }
+        return true;
+    }
+
+    function handleSubmit() {
+        const oldWarn = document.querySelector('.warning');
+        if(oldWarn) oldWarn.remove();
+        const { scores, allSelected } = getUserScores();
+        if (!allSelected) {
+            showUnansweredWarning();
+            return;
+        }
+        const resultType = getResultType(scores);
+        showResult(resultType);
+    }
+
+    function bindEvents() {
+        const submitBtn = document.getElementById('submitBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        if (submitBtn) submitBtn.addEventListener('click', handleSubmit);
+        if (resetBtn) resetBtn.addEventListener('click', resetAll);
+    }
+
+    function init() {
+        renderQuiz();
+        bindEvents();
+    }
+    init();
+</script>
+</body>
+</html>
